@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8" />
+    <title>Mumbai Transport GIS Dashboard - Debashis Patra</title>
+
+    <!-- OpenLayers -->
+    <link rel="stylesheet" href="libs/openlayers/ol.css" />
+    <script src="libs/openlayers/ol.js" defer></script>
+
+    <!-- Shapefile JS -->
+    <script src="https://unpkg.com/shpjs@latest/dist/shp.js"></script>
+
+    <!-- favicon -->
+    <link rel="icon" href="icon/favicon.ico" />
+
+    <!-- Custom css -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- Header Code -->
+    <header>
+        <button id="menuToggle" aria-label="Toggle Sidebar">☰</button>
+        <h2>Mumbai Transport GIS Dashboard</h2>
+
+        <label for="searchInput" style="display: none">Search Station</label>
+        <input type="text" id="searchInput" placeholder="Search..." />
+
+        <button id="searchBtn" aria-label="Search Station">Search</button>
+
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
+            <span id="themeIcon">🌙</span>
+        </button>
+    </header>
+
+    <!-- Sidebar Code -->
+    <div class="app-container">
+        <aside id="sidebar" class="sidebar">
+            <!-- Layer -->
+            <div class="dropdown">
+                <div class="dropdown-header" id="layerDropdown">
+                    Layers <span class="arrow">▼</span>
+                </div>
+
+                <div class="dropdown-content" id="layerContent">
+                    <label><input type="checkbox" id="railwayStations" /> Railway
+                        Stations</label>
+                    <label><input type="checkbox" id="railwayLines" /> Railway Lines</label>
+                    <label><input type="checkbox" id="metroStations" /> Metro
+                        Stations</label>
+                    <label><input type="checkbox" id="metroLines" /> Metro Lines</label>
+                </div>
+            </div>
+
+            <!-- Basemap -->
+            <div class="dropdown">
+                <div class="dropdown-header" id="basemapDropdown">
+                    Basemap <span class="arrow">▼</span>
+                </div>
+
+                <div class="dropdown-content" id="basemapContent">
+                    <label><input type="radio" name="basemap" value="osm" checked />
+                        OSM</label>
+                    <label><input type="radio" name="basemap" value="satellite" />
+                        Satellite</label>
+                    <label><input type="radio" name="basemap" value="toner" /> Stamen
+                        Toner</label>
+                </div>
+            </div>
+
+            <!-- Measurement -->
+            <div class="dropdown">
+                <div class="dropdown-header" id="toolsDropdown">
+                    Tools <span class="arrow">▼</span>
+                </div>
+
+                <div class="dropdown-content" id="toolsContent">
+                    <button id="measureDistance" class="tool-btn">
+                        Measure Distance
+                    </button>
+                    <button id="measureArea" class="tool-btn">Measure Area</button>
+                    <button id="clearMeasure" class="tool-btn">Clear Measure</button>
+                </div>
+            </div>
+
+            <!-- Upload Data -->
+            <div class="dropdown">
+                <div class="dropdown-header" id="uploadDropdown">
+                    Upload Data <span class="arrow">▼</span>
+                </div>
+
+                <div class="dropdown-content" id="uploadContent">
+                    <input type="file" id="uploadFile" accept=".zip,.geojson,.json" />
+                    <div id="uploadedLayersList" class="uploaded-list"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Map Container Code -->
+        <div id="map" class="map"></div>
+
+        <!-- Legend Box Code -->
+        <div class="legend-panel" id="legendBox">
+            <h4>Legend</h4>
+            <div id="legendContent"></div>
+        </div>
+
+        <!-- Loader Code -->
+        <div id="loader" class="loader"></div>
+
+        <!-- Popup Code -->
+        <div id="popup" class="popup-card">
+            <div class="popup-header">
+                <span>Feature Details</span>
+                <button id="popup-closer" class="popup-close">✕</button>
+            </div>
+            <div id="popup-content" class="popup-body"></div>
+        </div>
+    </div>
+
+    <!-- Custom js -->
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>
